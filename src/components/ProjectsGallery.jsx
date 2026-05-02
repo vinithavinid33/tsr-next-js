@@ -1,5 +1,6 @@
+"use client";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from 'next/link'
 
 const ProjectsGallery = ({ isHomePage = false }) => {
   const [filter, setFilter] = useState("All");
@@ -7,21 +8,21 @@ const ProjectsGallery = ({ isHomePage = false }) => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   const projects = [
-    { id: 1, name: "Grand Emerald Villa", type: "Villa", location: "Vellore", image: "/images/ModernBuilding.png" },
-    { id: 2, name: "Tech-Park Phase I", type: "Commercial", location: "Vellore", image: "/images/1000148547-01.png" },
-    { id: 3, name: "Skyline Apartments", type: "Apartment", location: "Katpadi", image: "/images/1000148557.jpg" },
-    { id: 4, name: "Luxury Living Room interior", type: "Interior", image: "/images/interior-03.png" },
-    { id: 5, name: "Modern Apartment", type: "Apartment", image: "/images/WhatsApp Image 2026-04-15 at 12.15.02 PM (2).jpeg" },
-    { id: 6, name: "Luxury Bangalow", type: "Villa", location: "Vellore", image: "/images/1000148560-1.jpg" },
-    { id: 7, name: "Modern Wall Niche Design", type: "Interior", image: "/images/interior-02.png" },
-    { id: 8, name: "Modern Interior for living room", type: "Interior", image: "/images/1000148549.jpg" },
-    { id: 9, name: "Luxury Interior", type: "Interior", image: "/images/interior-01.png" },
-    { id: 10, name: "Modern House", type: "Villa", image: "/images/WhatsApp Image 2026-04-15 at 12.15.02 PM (10).jpeg" },
-    { id: 11, name: "Compact Villa", type: "Villa", image: "/images/WhatsApp Image 2026-04-15 at 12.15.02 PM (5).jpeg" },
-    { id: 12, name: "On Going Luxury house building", type: "On-Going", image: "/images/WhatsApp Image 2026-04-15 at 12.15.01 PM (34).jpeg" },
-    { id: 13, name: "Luxury Interior", type: "Interior", image: "/images/interior-04.png" },
-    { id: 14, name: "Modern Two-Story Compact Home Design", type: "Residential", image: "/images/ModernHouse-01.png" },
-     { id: 15, name: "Luxury Interior", type: "Interior", image: "/images/interior-05.png" },
+    { id: 1, name: "Grand Emerald Villa", type: "Villa", location: "Vellore", image: "/images/exterior/ModernBuilding.png" },
+    { id: 2, name: "Tech-Park Phase I", type: "Commercial", location: "Vellore", image: "/images/exterior/1000148547-01.png" },
+    { id: 3, name: "Skyline Apartments", type: "Apartment", location: "Katpadi", image: "/images/exterior/1000148557.jpg" },
+    { id: 4, name: "Luxury Living Room interior", type: "Interior", image: "/images/interior/interior-03.jpg" },
+    { id: 5, name: "Modern Apartment", type: "Apartment", image: "/images/exterior/WhatsApp Image 2026-04-15 at 12.15.02 PM (2).jpeg" },
+    { id: 6, name: "Luxury Bangalow", type: "Villa", location: "Vellore", image: "/images/exterior/1000148560-1.jpg" },
+    { id: 7, name: "Modern Wall Niche Design", type: "Interior", image: "/images/interior/interior-02.png" },
+    { id: 8, name: "Modern Interior for living room", type: "Interior", image: "/images/interior/interior-06.png" },
+    { id: 9, name: "Luxury Interior", type: "Interior", image: "/images/interior/interior-01.png" },
+    { id: 10, name: "Modern House", type: "Villa", image: "/images/exterior/WhatsApp Image 2026-04-15 at 12.15.02 PM (10).jpeg" },
+    { id: 11, name: "Compact Villa", type: "Villa", image: "/images/exterior/WhatsApp Image 2026-04-15 at 12.15.02 PM (5).jpeg" },
+    { id: 12, name: "On Going Luxury house building", type: "On-Going", image: "/images/ongoing/WhatsApp Image 2026-04-15 at 12.15.01 PM (34).jpeg" },
+    { id: 13, name: "Luxury Interior", type: "Interior", image: "/images/interior/interior-04.jpg" },
+    { id: 14, name: "Modern Two-Story Compact Home Design", type: "Residential", image: "/images/exterior/ModernHouse-01.png" },
+    { id: 15, name: "Luxury Interior", type: "Interior", image: "/images/interior/interior-05.jpg" },
   ];
 
   const filteredProjects = filter === "All" ? projects : projects.filter((p) => p.type === filter);
@@ -59,7 +60,7 @@ const ProjectsGallery = ({ isHomePage = false }) => {
               Our Completed Projects
             </h2>
           </div>
-          <Link to="/projects">
+          <Link href="/project">
             <button className="border-b-2 border-primary text-primary font-semibold flex items-center gap-2 group text-sm pb-1">
               View Full Gallery
               <span className="group-hover:translate-x-2 transition-transform">→</span>
@@ -68,33 +69,35 @@ const ProjectsGallery = ({ isHomePage = false }) => {
         </div>
 
         {/* FILTER BUTTONS */}
-        <div className="flex flex-wrap gap-3 mb-10">
-          {["All", "Villa", "Apartment", "Commercial", "Interior", "On-Going"].map((category) => (
-            <button
-              key={category}
-              onClick={() => { setFilter(category); setShowMore(false); }}
-              className={`px-5 py-2 text-sm border rounded-full transition-all duration-200 ${filter === category
-                ? "bg-primary text-white border-primary shadow-sm"
-                : "border-gray-300 text-gray-600 hover:bg-primary hover:text-white hover:border-primary"
-                }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div className="mb-8 md:mb-16">
+          <div className="flex flex-wrap gap-2 md:gap-3">
+            {["All", "Villa", "Apartment", "Commercial", "Interior", "On-Going"].map((category) => (
+              <button
+                key={category}
+                onClick={() => { setFilter(category); setShowMore(false); }}
+                className={`px-3 py-1 text-[11px] md:text-sm md:px-5 md:py-2 border rounded-full transition-all duration-200 ${filter === category
+                  ? "bg-primary text-white border-primary shadow-sm"
+                  : "border-gray-300 text-gray-600 hover:bg-primary hover:text-white hover:border-primary"
+                  }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* ENHANCED GALLERY GRID */}
         <div
-          className={`grid gap-4 ${isHomePage
-            ? "grid-cols-1 md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2 h-auto md:h-[460px]"
-            : "grid-cols-1 md:grid-cols-3 auto-rows-[240px]"
+          className={`grid gap-3 md:gap-4 ${isHomePage
+              ? "grid-cols-1 md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2"
+              : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
             }`}
         >
           {visibleProjects.map((project, index) => (
             <div
               key={project.id}
               onClick={() => setSelectedImage(project)}
-              className={`relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer ${getGridClass(index)} ${getHeightClass(index)}`}
+              className={`relative group overflow-hidden rounded-xl md:rounded-2xl shadow-lg cursor-pointer ${getGridClass(index)} ${getHeightClass(index)}`}
             >
               <img
                 src={project.image}
@@ -108,8 +111,8 @@ const ProjectsGallery = ({ isHomePage = false }) => {
               </div>
 
               {/* OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 pointer-events-none">
-                <h3 className="text-white text-lg font-bold leading-tight">{project.name}</h3>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-5 pointer-events-none">
+                <h3 className="text-white text-base md:text-lg font-bold leading-tight">{project.name}</h3>
                 <p className="text-gray-300 text-xs font-mono tracking-wider mt-1">
                   {project.type}{project.location && ` · ${project.location}`}
                 </p>

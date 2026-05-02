@@ -1,4 +1,6 @@
+"use client";
 import React, { useState } from 'react';
+
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -18,15 +20,35 @@ const ContactForm = () => {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setIsSubmitted(true);
-    setTimeout(() => {
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const res = await fetch("http://localhost:5000/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await res.text();
+
+    if (res.ok) {
+      setIsSubmitted(true);
       setFormData({ name: '', phone: '', email: '', message: '' });
-      setIsSubmitted(false);
-    }, 3000);
-  };
+
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 3000);
+    } else {
+      alert("Failed to send message");
+    }
+  } catch (error) {
+    console.error(error);
+    alert("Server error");
+  }
+};
 
   return (
     <section id="contact" className="pt-[20] py-24 bg-surface">

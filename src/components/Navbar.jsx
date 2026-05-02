@@ -1,25 +1,22 @@
+"use client"; 
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'; 
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
+  const location = usePathname();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => setIsMenuOpen(false);
   const isActive = (path) => location.pathname === path;
 
   return (
     <nav className="bg-white backdrop-blur-md border-b border-slate-200 shadow-sm sticky top-0 w-full z-50">
       <div className="flex justify-between items-center w-full px-4 py-4 max-w-7xl mx-auto">
         {/* Logo */}
-        <Link to="/" className="text-2xl font-black tracking-tighter text-blue-900  font-headline flex items-center shrink-0">
+        <Link href="/" className="text-2xl font-black tracking-tighter text-blue-900  font-headline flex items-center shrink-0">
           <img
             className="w-24 md:w-30 lg:w-40 h-auto inline-block"
             src="/images/Logo_Blue_01.png"
@@ -30,7 +27,7 @@ const Navbar = () => {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8 font-headline font-bold tracking-tight">
           <Link
-            to="/"
+           href="/"
             className={`px-2 py-1 transition-all duration-300 ${isActive('/')
               ? 'text-blue-900 border-b-2 border-amber-500'
               : 'text-slate-600 hover:text-blue-900'
@@ -39,7 +36,7 @@ const Navbar = () => {
             Home
           </Link>
           <Link
-            to="/about"
+           href="/about"
             className={`px-2 py-1 transition-all duration-300 ${isActive('/about')
               ? 'text-blue-900 border-b-2 border-amber-500'
               : 'text-slate-600 hover:text-blue-900'
@@ -48,7 +45,7 @@ const Navbar = () => {
             About
           </Link>
           <Link
-            to="/services"
+           href="/services"
             className={`px-2 py-1 transition-all duration-300 ${isActive('/services')
               ? 'text-blue-900 border-b-2 border-amber-500'
               : 'text-slate-600 hover:text-blue-900'
@@ -57,8 +54,8 @@ const Navbar = () => {
             Services
           </Link>
           <Link
-            to="/projects"
-            className={`px-2 py-1 transition-all duration-300 ${isActive('/projects')
+           href="/project"
+            className={`px-2 py-1 transition-all duration-300 ${isActive('/project')
               ? 'text-blue-900 border-b-2 border-amber-500'
               : 'text-slate-600 hover:text-blue-900'
               }`}
@@ -66,7 +63,7 @@ const Navbar = () => {
             Projects
           </Link>
           <Link
-            to="/contact"
+           href="/contact"
             className={`px-2 py-1 transition-all duration-300 ${isActive('/contact')
               ? 'text-blue-900 border-b-2 border-amber-500'
               : 'text-slate-600 hover:text-blue-900'
@@ -94,7 +91,7 @@ const Navbar = () => {
           <ul className="flex flex-col items-center space-y-4 font-bold">
             <li>
               <Link
-                to="/"
+               href="/"
                 onClick={closeMenu}
                 className="text-blue-900 hover:text-slate-600 transition-colors"
               >
@@ -103,7 +100,7 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                to="/about"
+               href="/about"
                 onClick={closeMenu}
                 className="text-slate-600 hover:text-blue-900 transition-colors"
               >
@@ -112,7 +109,7 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                to="/services"
+               href="/services"
                 onClick={closeMenu}
                 className="text-slate-600 hover:text-blue-900 transition-colors"
               >
@@ -121,7 +118,7 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                to="/projects"
+               href="/project"
                 onClick={closeMenu}
                 className="text-slate-600 hover:text-blue-900 transition-colors"
               >
@@ -130,7 +127,7 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                to="/contact"
+               href="/contact"
                 onClick={closeMenu}
                 className="text-slate-600 hover:text-blue-900 transition-colors"
               >

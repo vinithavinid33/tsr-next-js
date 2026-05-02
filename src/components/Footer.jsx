@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from 'next/link'
 
 function Footer() {
     return (
@@ -16,7 +16,7 @@ function Footer() {
                     </p>
                     <div className="flex gap-4">
                         <a className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-on-tertiary-container transition-colors"
-                            href="https://www.facebook.com/people/TSR-Groups-Vellore/61583245596538/#">
+                            target="_blank" href="https://www.facebook.com/people/TSR-Groups-Vellore/61583245596538/#">
                             <svg className="relative z-10 fill-white transition-all duration-300 group-hover:fill-white" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 72 72" fill="none">
                                 <path
                                     d="M46.4927 38.6403L47.7973 30.3588H39.7611V24.9759C39.7611 22.7114 40.883 20.4987 44.4706 20.4987H48.1756V13.4465C46.018 13.1028 43.8378 12.9168 41.6527 12.8901C35.0385 12.8901 30.7204 16.8626 30.7204 24.0442V30.3588H23.3887V38.6403H30.7204V58.671H39.7611V38.6403H46.4927Z"
@@ -24,7 +24,7 @@ function Footer() {
                             </svg>
                         </a>
                         <a className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-on-tertiary-container transition-colors"
-                            href="https://youtube.com/@tsr-e1t2f?si=PXOGEJrimgR_FpQk">
+                            target="_blank" href="https://youtube.com/@tsr-e1t2f?si=PXOGEJrimgR_FpQk">
                             <span href="javascript:;"
                                 className="p-2 rounded-lg flex items-center  justify-center transition-all duration-500  ">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 71 71"
@@ -35,7 +35,7 @@ function Footer() {
                                 </svg></span>
                         </a>
                         <a className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-on-tertiary-container transition-colors"
-                            href="https://www.instagram.com/tsrgroupsvlr/">
+                            target="_blank" href="https://www.instagram.com/tsrgroupsvlr/">
                             <span href="javascript:;"
                                 className="p-2 rounded-lg flex items-center  justify-center transition-all duration-500  ">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 71 71"
@@ -52,30 +52,16 @@ function Footer() {
                     <h6 className="text-white font-headline font-bold mb-6 text-base">Quick Links</h6>
                     <ul className="space-y-4">
                         <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/">Home</Link></li>
+                           href="/">Home</Link></li>
                         <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/about">About Us</Link></li>
+                           href="/about">About Us</Link></li>
                         <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/services">Services</Link></li>
+                           href="/services">Services</Link></li>
                         <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/projects">Projects</Link></li>
+                           href="/project">Projects</Link></li>
                     </ul>
                 </div>
-
-                <div className="md:col-span-1">
-                    <h6 className="text-white font-headline font-bold mb-6 text-base">Our Services</h6>
-                    <ul className="space-y-4">
-                        <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/projects">Residential Construction</Link></li>
-                        <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/projects">Commercial Projects</Link></li>
-                        <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/projects">Interior Design</Link></li>
-                        <li><Link className="text-slate-300 hover:text-white hover:underline decoration-amber-500 underline-offset-4 transition-colors"
-                            to="/projects">Renovations</Link></li>
-                    </ul>
-                </div>
-
+ 
                 {/*<div className="md:col-span-1">
                     <h6 className="text-white font-headline font-bold mb-6 text-base">Newsletter</h6>
                     <p className="text-slate-300 mb-4">Stay updated with our latest project developments.</p>
